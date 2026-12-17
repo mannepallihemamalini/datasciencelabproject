@@ -496,49 +496,12 @@
         <div class="section-title">
             <div>
                 <h2>Hackathons</h2>
-                <p>Check dates, eligibility, team rules, and registration status on each organizer’s page; schedules and availability can change.</p>
+                <p>Add and manage your hackathons.</p>
             </div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('hackathons')">+ Add Hackathon</button>
         </div>
-        <div class="resource-grid">
-            <article class="resource-card">
-                <span class="resource-category">Event directory</span>
-                <h3>Major League Hacking</h3>
-                <p>Discover upcoming student hackathons, event formats, participation requirements, and organizer registration links.</p>
-                <a href="https://mlh.com/seasons/2027/events" target="_blank" rel="noopener noreferrer">Browse the 2027 event schedule ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Upcoming · Jan 9–10, 2027 · Chennai</span>
-                <h3>DeFy’27</h3>
-                <p>In-person hackathon in Chennai, Tamil Nadu. Review organizer guidance for eligibility, participation, check-in, and challenge details.</p>
-                <a href="https://defy.daocommunity.in" target="_blank" rel="noopener noreferrer">Registration &amp; event details ↗</a>
-                <a href="https://www.mlh.com/events/defy-27" target="_blank" rel="noopener noreferrer">View MLH event listing ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Upcoming · Jan 15–16, 2027 · Rajpura</span>
-                <h3>Techacks 5.0</h3>
-                <p>In-person hackathon in Rajpura, Punjab. Check the event site for current registration, eligibility, and participation details.</p>
-                <a href="https://techacks.tech" target="_blank" rel="noopener noreferrer">Registration &amp; event details ↗</a>
-                <a href="https://www.mlh.com/events/techacks-5-0" target="_blank" rel="noopener noreferrer">View MLH event listing ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Project showcase</span>
-                <h3>Devpost</h3>
-                <p>Explore open online and in-person hackathons, team details, challenge tracks, and submission requirements.</p>
-                <a href="https://devpost.com/hackathons" target="_blank" rel="noopener noreferrer">Find a hackathon ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Cloud challenges</span>
-                <h3>AWS events and challenges</h3>
-                <p>Explore AWS community events and builder challenges; check each listing for registration and participation information.</p>
-                <a href="https://community.aws/events" target="_blank" rel="noopener noreferrer">Explore AWS events ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Global challenge</span>
-                <h3>NASA Space Apps Challenge</h3>
-                <p>Join a global team challenge using open NASA data to build solutions for Earth and space.</p>
-                <a href="https://www.spaceappschallenge.org/" target="_blank" rel="noopener noreferrer">View challenge details ↗</a>
-            </article>
-        </div>
+        <div id="cloudHackathonsList" class="resource-grid"></div>
+        <div id="cloudHackathonsEmpty" class="empty-message" hidden>No hackathons added yet.</div>
     </section>
 </main>
 
@@ -548,35 +511,12 @@
         <div class="section-title">
             <div>
                 <h2>Projects</h2>
-                <p>Build a portfolio from focused mini projects to end-to-end major projects. Linked repositories are examples to learn from and adapt.</p>
+                <p>Add and manage your projects.</p>
             </div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('projects')">+ Add Project</button>
         </div>
-        <div class="resource-grid">
-            <article class="resource-card">
-                <span class="resource-category">Mini project · Python</span>
-                <h3>Weather dashboard</h3>
-                <p>Fetch weather data from a public API, validate the response, and display a clear city-by-city summary.</p>
-                <a href="https://github.com/topics/weather-dashboard" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Mini project · Data Science</span>
-                <h3>Exploratory data analysis</h3>
-                <p>Clean a public dataset, visualize patterns, and present findings in a reproducible notebook.</p>
-                <a href="https://github.com/topics/exploratory-data-analysis" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Major project · Cloud</span>
-                <h3>Serverless file-processing pipeline</h3>
-                <p>Design an event-driven flow that validates uploaded files, processes records, and records errors for review.</p>
-                <a href="https://github.com/aws-samples" target="_blank" rel="noopener noreferrer">Explore AWS sample projects ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Major project · Data platform</span>
-                <h3>Cloud data analytics platform</h3>
-                <p>Plan a small ingestion, storage, transformation, and dashboard workflow with documented access controls.</p>
-                <a href="https://github.com/topics/data-engineering" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
-            </article>
-        </div>
+        <div id="cloudProjectsList" class="resource-grid"></div>
+        <div id="cloudProjectsEmpty" class="empty-message" hidden>No projects added yet.</div>
     </section>
 </main>
 
@@ -630,37 +570,12 @@
         <div class="section-title">
             <div>
                 <h2>Certifications</h2>
-                <p>Compare official learning and certification pathways. Check each provider for current exam costs, prerequisites, and availability.</p>
+                <p>Add and manage your certifications.</p>
             </div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('certifications')">+ Add Certification</button>
         </div>
-        <div class="resource-grid">
-            <article class="resource-card">
-                <span class="resource-category">Cloud · AWS</span>
-                <h3>AWS Cloud Practitioner</h3>
-                <p>Entry-level coverage of AWS cloud concepts, core services, security, and billing fundamentals.</p>
-                <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">View certification details ↗</a>
-                <a href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Explore AWS Skill Builder ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Cloud · Microsoft</span>
-                <h3>Azure Fundamentals (AZ-900)</h3>
-                <p>Learn cloud concepts, Azure services, security, governance, and pricing fundamentals.</p>
-                <a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/" target="_blank" rel="noopener noreferrer">View certification details ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Cloud · Google</span>
-                <h3>Google Cloud learning paths</h3>
-                <p>Follow role-based training and certification preparation paths across Google Cloud topics.</p>
-                <a href="https://cloud.google.com/learn/certification" target="_blank" rel="noopener noreferrer">Explore certifications ↗</a>
-                <a href="https://www.cloudskillsboost.google/" target="_blank" rel="noopener noreferrer">Open Skills Boost ↗</a>
-            </article>
-            <article class="resource-card">
-                <span class="resource-category">Data · IBM</span>
-                <h3>IBM Data Science Professional Certificate</h3>
-                <p>Review a guided learning pathway covering data science foundations and applied practice.</p>
-                <a href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank" rel="noopener noreferrer">View course details ↗</a>
-            </article>
-        </div>
+        <div id="cloudCertificationsList" class="resource-grid"></div>
+        <div id="cloudCertificationsEmpty" class="empty-message" hidden>No certifications added yet.</div>
     </section>
 </main>
 
@@ -1088,12 +1003,35 @@
                 <input id="cloudItemEditId" type="hidden">
                 <label for="cloudItemTitle">Title</label>
                 <input id="cloudItemTitle" class="input" type="text" required maxlength="160">
-                <label for="cloudItemDescription">Description</label>
-                <textarea id="cloudItemDescription" class="input" rows="3" maxlength="1000"></textarea>
-                <label for="cloudItemDetails">Details</label>
-                <textarea id="cloudItemDetails" class="input" rows="5" maxlength="5000"></textarea>
-                <label for="cloudItemUrl">Link (optional)</label>
-                <input id="cloudItemUrl" class="input" type="url" maxlength="2000" placeholder="https://">
+                <div id="cloudDescriptionField">
+                    <label id="cloudDescriptionLabel" for="cloudItemDescription">Description</label>
+                    <textarea id="cloudItemDescription" class="input" rows="3" maxlength="1000"></textarea>
+                </div>
+                <div id="cloudProblemField" hidden>
+                    <label for="cloudItemProblem">Problem Statement</label>
+                    <textarea id="cloudItemProblem" class="input" rows="4" maxlength="5000"></textarea>
+                </div>
+                <div id="cloudTechnologiesField" hidden>
+                    <label for="cloudItemTechnologies">Technologies Used</label>
+                    <textarea id="cloudItemTechnologies" class="input" rows="3" maxlength="2000" placeholder="Example: Python, React, PostgreSQL"></textarea>
+                </div>
+                <div id="cloudSolutionField" hidden>
+                    <label for="cloudItemSolution">Solution</label>
+                    <textarea id="cloudItemSolution" class="input" rows="4" maxlength="5000"></textarea>
+                </div>
+                <div id="cloudDetailsField">
+                    <label for="cloudItemDetails">Details</label>
+                    <textarea id="cloudItemDetails" class="input" rows="5" maxlength="5000"></textarea>
+                </div>
+                <div id="cloudUrlField">
+                    <label for="cloudItemUrl">Link (optional)</label>
+                    <input id="cloudItemUrl" class="input" type="url" maxlength="2000" placeholder="https://">
+                </div>
+                <div id="cloudPdfField" hidden>
+                    <label for="cloudItemPdf">PDF</label>
+                    <input id="cloudItemPdf" class="input file-input" type="file" accept="application/pdf,.pdf">
+                    <span id="cloudItemPdfName" class="file-name"></span>
+                </div>
             </div>
             <div class="modal-footer">
                 <button class="secondary-btn" type="button" onclick="closeCloudItemModal()">Cancel</button>

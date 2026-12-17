@@ -3,13 +3,19 @@ const CLOUD_CONTENT_TYPES = {
     modules: "Module",
     experiments: "Experiment",
     tools: "Tool",
-    resources: "Resource"
+    resources: "Resource",
+    hackathons: "Hackathon",
+    projects: "Project",
+    certifications: "Certification"
 };
 let cloudContent = {
     modules: [],
     experiments: [],
     tools: [],
-    resources: []
+    resources: [],
+    hackathons: [],
+    projects: [],
+    certifications: []
 };
 
 function openCloudItemModal(type, itemId = "") {
@@ -28,7 +34,7 @@ function openCloudItemModal(type, itemId = "") {
     document.getElementById("cloudItemType").value = type;
     document.getElementById("cloudItemEditId").value = itemId;
     document.getElementById("cloudItemModalTitle").textContent =
-        `${item ? "Edit" : "Add"} Cloud Computing ${CLOUD_CONTENT_TYPES[type]}`;
+        `${item ? "Edit" : "Add"} ${CLOUD_CONTENT_TYPES[type]}`;
     document.getElementById("cloudItemModalDescription").textContent =
         `Enter the details for your ${CLOUD_CONTENT_TYPES[type].toLowerCase()}.`;
     document.getElementById("cloudItemTitle").value = item ? item.title : "";
@@ -36,6 +42,31 @@ function openCloudItemModal(type, itemId = "") {
         item ? item.description || "" : "";
     document.getElementById("cloudItemDetails").value = item ? item.details || "" : "";
     document.getElementById("cloudItemUrl").value = item ? item.url || "" : "";
+    document.getElementById("cloudItemProblem").value = item ? item.problem || "" : "";
+    document.getElementById("cloudItemTechnologies").value = item ? item.technologies || "" : "";
+    document.getElementById("cloudItemSolution").value = item ? item.solution || "" : "";
+    document.getElementById("cloudItemPdf").value = "";
+    document.getElementById("cloudItemPdfName").textContent =
+        item?.pdfName ? `Current PDF: ${item.pdfName}` : "";
+
+    const isHackathon = type === "hackathons";
+    const isProject = type === "projects";
+    const isCertification = type === "certifications";
+    document.getElementById("cloudDescriptionField").hidden =
+        isHackathon || isProject;
+    document.getElementById("cloudDescriptionLabel").textContent = "Description";
+    document.getElementById("cloudProblemField").hidden =
+        !(isHackathon || isProject);
+    document.getElementById("cloudTechnologiesField").hidden = !isHackathon;
+    document.getElementById("cloudSolutionField").hidden = !isHackathon;
+    document.getElementById("cloudDetailsField").hidden =
+        isHackathon || isProject || isCertification;
+    document.getElementById("cloudUrlField").hidden =
+        !(isCertification || type === "modules" || type === "experiments" ||
+          type === "tools" || type === "resources");
+    document.getElementById("cloudPdfField").hidden =
+        !(isHackathon || isProject || isCertification);
+
     document.getElementById("cloudItemModal").hidden = false;
     document.getElementById("cloudItemTitle").focus();
 }
@@ -58,6 +89,10 @@ async function saveCloudItem(event) {
     const description = document.getElementById("cloudItemDescription").value.trim();
     const details = document.getElementById("cloudItemDetails").value.trim();
     const url = document.getElementById("cloudItemUrl").value.trim();
+    const problem = document.getElementById("cloudItemProblem").value.trim();
+    const technologies = document.getElementById("cloudItemTechnologies").value.trim();
+    const solution = document.getElementById("cloudItemSolution").value.trim();
+    const pdfInput = document.getElementById("cloudItemPdf");
     if (!title) {
         showToast("Please enter a title.");
         return;
@@ -80,13 +115,30 @@ async function saveCloudItem(event) {
         return;
     }
 
+    let pdf = existing?.pdf || "";
+    let pdfName = existing?.pdfName || "";
+    if (pdfInput.files && pdfInput.files.length > 0) {
+        const pdfFile = pdfInput.files[0];
+        if (pdfFile.type !== "application/pdf" && !pdfFile.name.toLowerCase().endsWith(".pdf")) {
+            showToast("Please select a PDF file.");
+            return;
+        }
+        pdf = await readFileAsDataURL(pdfFile);
+        pdfName = pdfFile.name;
+    }
+
     const savedItem = {
         ...(existing || {}),
         id: existing ? existing.id : createId(),
         title,
         description,
         details,
-        url
+        url,
+        problem,
+        technologies,
+        solution,
+        pdf,
+        pdfName
     };
     const nextItems = existing
         ? cloudContent[type].map((item) => item.id === itemId ? savedItem : item)
@@ -152,6 +204,27 @@ function renderCloudItems(type) {
             description.textContent = item.description;
             card.appendChild(description);
         }
+        if (item.problem) {
+            const problemLabel = document.createElement("p");
+            const problemTitle = document.createElement("strong");
+            problemTitle.textContent = "Problem Statement: ";
+            problemLabel.append(problemTitle, document.createTextNode(item.problem));
+            card.appendChild(problemLabel);
+        }
+        if (item.technologies) {
+            const technologies = document.createElement("p");
+            const technologiesTitle = document.createElement("strong");
+            technologiesTitle.textContent = "Technologies Used: ";
+            technologies.append(technologiesTitle, document.createTextNode(item.technologies));
+            card.appendChild(technologies);
+        }
+        if (item.solution) {
+            const solution = document.createElement("p");
+            const solutionTitle = document.createElement("strong");
+            solutionTitle.textContent = "Solution: ";
+            solution.append(solutionTitle, document.createTextNode(item.solution));
+            card.appendChild(solution);
+        }
         if (item.details) {
             const details = document.createElement("p");
             details.textContent = item.details;
@@ -164,6 +237,14 @@ function renderCloudItems(type) {
             link.rel = "noopener noreferrer";
             link.textContent = "Open link ↗";
             card.appendChild(link);
+        }
+        if (item.pdf) {
+            const pdfLink = document.createElement("a");
+            pdfLink.href = item.pdf;
+            pdfLink.target = "_blank";
+            pdfLink.rel = "noopener noreferrer";
+            pdfLink.textContent = `Open PDF${item.pdfName ? `: ${item.pdfName}` : ""} ↗`;
+            card.appendChild(pdfLink);
         }
 
         const actions = document.createElement("div");
