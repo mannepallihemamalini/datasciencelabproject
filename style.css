@@ -2443,3 +2443,126 @@ a:focus-visible,
     cursor: default;
     user-select: text;
 }
+
+/* ================= EXTENDED LIBRARY SECTIONS ================= */
+
+.cloud-experiments #cloudExpList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(120px, auto);
+    align-content: start;
+    gap: 14px;
+}
+
+.cloud-exp-item {
+    display: flex;
+    width: 100%;
+    min-height: 120px;
+    flex-direction: column;
+    text-align: left;
+    font: inherit;
+}
+
+.cloud-exp-item .exp-item-title {
+    margin-bottom: 5px;
+}
+
+.cloud-exp-item .exp-item-desc {
+    line-height: 1.45;
+}
+
+.cloud-reference-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin-top: 9px;
+    font-size: 12px;
+}
+
+.cloud-reference-links a {
+    color: var(--cashmere-light);
+}
+
+.cloud-code-editor,
+.cloud-output-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    border: 0;
+    outline: 0;
+    resize: none;
+    padding: 18px;
+    background: #0F172A;
+    color: #BAE6FD;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.cloud-output-viewer {
+    color: #86EFAC;
+}
+
+.cloud-code-editor[hidden],
+.cloud-output-viewer[hidden] {
+    display: none;
+}
+
+@media (max-width: 1350px) {
+    .top-header .page-nav {
+        flex-wrap: wrap;
+    }
+
+    .site-search {
+        flex: 1 1 220px;
+    }
+}
+
+@media (max-width: 900px) {
+    .cloud-experiments .experiment-layout.has-selected-sub-experiment {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cloud-exp-item {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cloud-experiments #cloudExpList {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cloud-code-editor,
+    .cloud-output-viewer {
+        min-height: 360px;
+        padding: 14px;
+        font-size: 12px;
+    }
+}
+
+.cloud-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.cloud-item-actions button {
+    min-height: 34px;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.cloud-item-actions .delete-btn {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+.cloud-content-section .delete-btn {
+    display: inline-block !important;
+}

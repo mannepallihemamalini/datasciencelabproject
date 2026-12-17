@@ -40,6 +40,7 @@ let pdfCurrentPage = 1;
 let pdfZoom = 1;
 let pdfTurning = false;
 let pdfResizeTimer = null;
+let activeSubject = null;
 
 
 /* ================= BASIC FUNCTIONS ================= */
@@ -184,6 +185,18 @@ function getModuleColorTint(color) {
 }
 
 function showPage(page) {
+    if (page === "cloud") {
+        page = "cloud-modules";
+    }
+
+    if (page.indexOf("cloud-") === 0) {
+        activeSubject = "cc";
+    } else if (["modules", "experiments", "tools", "resources"].includes(page)) {
+        activeSubject = "ds";
+    } else {
+        activeSubject = null;
+    }
+
     document.querySelectorAll("[data-page-content]").forEach((content) => {
         content.hidden = content.dataset.pageContent !== page;
     });
@@ -191,6 +204,14 @@ function showPage(page) {
     document.querySelectorAll(".page-nav-link").forEach((button) => {
         const isActive = button.dataset.page === page;
         button.classList.toggle("active", isActive);
+        if (button.classList.contains("home-nav-link")) {
+            button.hidden = activeSubject !== null;
+        } else if (button.classList.contains("subject-nav-link")) {
+            const isBackButton = button.dataset.page === "home";
+            const isCloudLink = button.dataset.page.indexOf("cloud-") === 0;
+            button.hidden = activeSubject === null ||
+                (!isBackButton && isCloudLink !== (activeSubject === "cc"));
+        }
 
         if (isActive) {
             button.setAttribute("aria-current", "page");
@@ -200,6 +221,14 @@ function showPage(page) {
     });
 
     window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openSubject(subject) {
+    if (subject === "ds") {
+        showPage("modules");
+    } else if (subject === "cc") {
+        showPage("cloud-modules");
+    }
 }
 
 function resetLibrarySearch() {
@@ -229,7 +258,8 @@ function searchLibrary(event) {
 
     if (!matches.length) {
         const navMatch = Array.from(document.querySelectorAll(".page-nav-link"))
-            .find((button) => button.textContent.trim().toLocaleLowerCase() === query);
+            .find((button) => !button.hidden &&
+                button.textContent.trim().toLocaleLowerCase() === query);
 
         if (navMatch) {
             showPage(navMatch.dataset.page);

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Science Digital Library</title>
+    <title>Hema Digital Library</title>
     <link rel="stylesheet" href="style.css">
 
     <!-- ADD THIS LINE HERE -->
@@ -15,36 +15,111 @@
 <!-- ================= HEADER ================= -->
 <header class="top-header">
     <nav class="page-nav" aria-label="Main navigation">
-        <button class="page-nav-link active"
+        <button class="page-nav-link home-nav-link active"
                 type="button"
                 data-page="home"
                 aria-current="page"
                 onclick="showPage('home')">
             Home
         </button>
-        <button class="page-nav-link"
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="subjects"
+                onclick="showPage('subjects')">
+            Subjects
+        </button>
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="hackathons"
+                onclick="showPage('hackathons')">
+            Hackathons
+        </button>
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="projects"
+                onclick="showPage('projects')">
+            Projects
+        </button>
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="skill-learn"
+                onclick="showPage('skill-learn')">
+            Skill Learn
+        </button>
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="certifications"
+                onclick="showPage('certifications')">
+            Certifications
+        </button>
+        <button class="page-nav-link home-nav-link"
+                type="button"
+                data-page="careers"
+                onclick="showPage('careers')">
+            Careers
+        </button>
+        <button class="page-nav-link subject-nav-link"
                 type="button"
                 data-page="modules"
+                hidden
                 onclick="showPage('modules')">
             Modules
         </button>
-        <button class="page-nav-link"
+        <button class="page-nav-link subject-nav-link"
                 type="button"
                 data-page="experiments"
+                hidden
                 onclick="showPage('experiments')">
             Experiments
         </button>
-        <button class="page-nav-link"
+        <button class="page-nav-link subject-nav-link"
                 type="button"
                 data-page="tools"
+                hidden
                 onclick="showPage('tools')">
             Tools
         </button>
-        <button class="page-nav-link"
+        <button class="page-nav-link subject-nav-link"
                 type="button"
                 data-page="resources"
+                hidden
                 onclick="showPage('resources')">
             Resources
+        </button>
+        <button class="page-nav-link subject-nav-link"
+                type="button"
+                data-page="cloud-modules"
+                hidden
+                onclick="showPage('cloud-modules')">
+            Modules
+        </button>
+        <button class="page-nav-link subject-nav-link"
+                type="button"
+                data-page="cloud-experiments"
+                hidden
+                onclick="showPage('cloud-experiments')">
+            Experiments
+        </button>
+        <button class="page-nav-link subject-nav-link"
+                type="button"
+                data-page="cloud-tools"
+                hidden
+                onclick="showPage('cloud-tools')">
+            Tools
+        </button>
+        <button class="page-nav-link subject-nav-link"
+                type="button"
+                data-page="cloud-resources"
+                hidden
+                onclick="showPage('cloud-resources')">
+            Resources
+        </button>
+        <button class="page-nav-link subject-nav-link"
+                type="button"
+                data-page="home"
+                hidden
+                onclick="showPage('home')">
+            Back to Home
         </button>
         <form class="site-search" role="search" onsubmit="searchLibrary(event)">
             <input id="librarySearch"
@@ -59,7 +134,7 @@
 <main id="homePage" data-page-content="home">
     <section class="section-card home-welcome">
         <div class="home-copy">
-            <h1>Data Science Digital Library</h1>
+            <h1>Hema Digital Library</h1>
             <p>Choose a section to continue learning, managing experiments, or exploring useful links.</p>
             <div class="home-actions">
                 <button class="primary-btn" type="button" onclick="showPage('modules')">Browse Modules</button>
@@ -346,6 +421,289 @@
 
 </main>
 
+
+<!-- ================= SUBJECTS PAGE ================= -->
+<main id="subjectsPage" data-page-content="subjects" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Subjects</h2>
+                <p>Choose a subject to open its dedicated learning space.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">DS · Existing library</span>
+                <h3>Data Science</h3>
+                <p>Continue with the original Data Science modules, experiments, code, and learning resources.</p>
+                <button class="primary-btn" type="button" onclick="openSubject('ds')">Open Data Science (DS)</button>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">CC · New subject</span>
+                <h3>Cloud Computing</h3>
+                <p>Create and manage your own Cloud Computing learning content.</p>
+                <button class="primary-btn" type="button" onclick="openSubject('cc')">Open Cloud Computing (CC)</button>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ================= CLOUD COMPUTING PAGES ================= -->
+<main id="cloudModulesPage" data-page-content="cloud-modules" hidden>
+    <section class="section-card modules-section cloud-content-section">
+        <div class="section-title">
+            <div><h2>Cloud Computing Modules</h2><p>Add and manage your Cloud Computing modules.</p></div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('modules')">+ Add Module</button>
+        </div>
+        <div id="cloudModulesList" class="module-grid"></div>
+        <div id="cloudModulesEmpty" class="empty-message" hidden>No Cloud Computing modules added yet.</div>
+    </section>
+</main>
+<main id="cloudExperimentsPage" data-page-content="cloud-experiments" hidden>
+    <section class="section-card cloud-content-section">
+        <div class="section-title">
+            <div><h2>Cloud Computing Experiments</h2><p>Add and manage your Cloud Computing experiments.</p></div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('experiments')">+ Add Experiment</button>
+        </div>
+        <div id="cloudExperimentsList" class="resource-grid"></div>
+        <div id="cloudExperimentsEmpty" class="empty-message" hidden>No Cloud Computing experiments added yet.</div>
+    </section>
+</main>
+<main id="cloudToolsPage" data-page-content="cloud-tools" hidden>
+    <section class="section-card cloud-content-section">
+        <div class="section-title">
+            <div><h2>Cloud Computing Tools</h2><p>Add and manage your Cloud Computing tools.</p></div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('tools')">+ Add Tool</button>
+        </div>
+        <div id="cloudToolsList" class="resource-grid"></div>
+        <div id="cloudToolsEmpty" class="empty-message" hidden>No Cloud Computing tools added yet.</div>
+    </section>
+</main>
+<main id="cloudResourcesPage" data-page-content="cloud-resources" hidden>
+    <section class="section-card cloud-content-section">
+        <div class="section-title">
+            <div><h2>Cloud Computing Resources</h2><p>Add and manage your Cloud Computing resources.</p></div>
+            <button class="primary-btn" type="button" onclick="openCloudItemModal('resources')">+ Add Resource</button>
+        </div>
+        <div id="cloudResourcesList" class="resource-grid"></div>
+        <div id="cloudResourcesEmpty" class="empty-message" hidden>No Cloud Computing resources added yet.</div>
+    </section>
+</main>
+
+<!-- ================= HACKATHONS PAGE ================= -->
+<main id="hackathonsPage" data-page-content="hackathons" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Hackathons</h2>
+                <p>Check dates, eligibility, team rules, and registration status on each organizer’s page; schedules and availability can change.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">Event directory</span>
+                <h3>Major League Hacking</h3>
+                <p>Discover upcoming student hackathons, event formats, participation requirements, and organizer registration links.</p>
+                <a href="https://mlh.com/seasons/2027/events" target="_blank" rel="noopener noreferrer">Browse the 2027 event schedule ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Upcoming · Jan 9–10, 2027 · Chennai</span>
+                <h3>DeFy’27</h3>
+                <p>In-person hackathon in Chennai, Tamil Nadu. Review organizer guidance for eligibility, participation, check-in, and challenge details.</p>
+                <a href="https://defy.daocommunity.in" target="_blank" rel="noopener noreferrer">Registration &amp; event details ↗</a>
+                <a href="https://www.mlh.com/events/defy-27" target="_blank" rel="noopener noreferrer">View MLH event listing ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Upcoming · Jan 15–16, 2027 · Rajpura</span>
+                <h3>Techacks 5.0</h3>
+                <p>In-person hackathon in Rajpura, Punjab. Check the event site for current registration, eligibility, and participation details.</p>
+                <a href="https://techacks.tech" target="_blank" rel="noopener noreferrer">Registration &amp; event details ↗</a>
+                <a href="https://www.mlh.com/events/techacks-5-0" target="_blank" rel="noopener noreferrer">View MLH event listing ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Project showcase</span>
+                <h3>Devpost</h3>
+                <p>Explore open online and in-person hackathons, team details, challenge tracks, and submission requirements.</p>
+                <a href="https://devpost.com/hackathons" target="_blank" rel="noopener noreferrer">Find a hackathon ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Cloud challenges</span>
+                <h3>AWS events and challenges</h3>
+                <p>Explore AWS community events and builder challenges; check each listing for registration and participation information.</p>
+                <a href="https://community.aws/events" target="_blank" rel="noopener noreferrer">Explore AWS events ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Global challenge</span>
+                <h3>NASA Space Apps Challenge</h3>
+                <p>Join a global team challenge using open NASA data to build solutions for Earth and space.</p>
+                <a href="https://www.spaceappschallenge.org/" target="_blank" rel="noopener noreferrer">View challenge details ↗</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ================= PROJECTS PAGE ================= -->
+<main id="projectsPage" data-page-content="projects" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Projects</h2>
+                <p>Build a portfolio from focused mini projects to end-to-end major projects. Linked repositories are examples to learn from and adapt.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">Mini project · Python</span>
+                <h3>Weather dashboard</h3>
+                <p>Fetch weather data from a public API, validate the response, and display a clear city-by-city summary.</p>
+                <a href="https://github.com/topics/weather-dashboard" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Mini project · Data Science</span>
+                <h3>Exploratory data analysis</h3>
+                <p>Clean a public dataset, visualize patterns, and present findings in a reproducible notebook.</p>
+                <a href="https://github.com/topics/exploratory-data-analysis" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Major project · Cloud</span>
+                <h3>Serverless file-processing pipeline</h3>
+                <p>Design an event-driven flow that validates uploaded files, processes records, and records errors for review.</p>
+                <a href="https://github.com/aws-samples" target="_blank" rel="noopener noreferrer">Explore AWS sample projects ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Major project · Data platform</span>
+                <h3>Cloud data analytics platform</h3>
+                <p>Plan a small ingestion, storage, transformation, and dashboard workflow with documented access controls.</p>
+                <a href="https://github.com/topics/data-engineering" target="_blank" rel="noopener noreferrer">Explore source examples ↗</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ================= SKILL LEARN PAGE ================= -->
+<main id="skillLearnPage" data-page-content="skill-learn" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Skill Learn</h2>
+                <p>Choose a skill, practice with structured learning material, and build small projects as you progress.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">Programming</span>
+                <h3>Python</h3>
+                <p>Learn core syntax, functions, data structures, testing, and scripting through the official tutorial.</p>
+                <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener noreferrer">Start the Python tutorial ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Programming</span>
+                <h3>SQL</h3>
+                <p>Practice querying, joins, grouping, and relational data concepts with interactive exercises.</p>
+                <a href="https://sqlbolt.com/" target="_blank" rel="noopener noreferrer">Learn SQL interactively ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Cloud skills</span>
+                <h3>Cloud fundamentals</h3>
+                <p>Study cloud concepts, shared responsibility, compute, networking, storage, and cost awareness.</p>
+                <a href="https://learn.microsoft.com/training/azure/" target="_blank" rel="noopener noreferrer">Explore Microsoft Learn ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Developer workflow</span>
+                <h3>Git, GitHub &amp; Linux</h3>
+                <p>Build everyday command-line, version-control, collaboration, and documentation habits.</p>
+                <a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">Practice with GitHub Skills ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Career roadmap</span>
+                <h3>Structured learning paths</h3>
+                <p>Use community roadmaps to plan fundamentals, projects, and next steps for a technical role.</p>
+                <a href="https://roadmap.sh/" target="_blank" rel="noopener noreferrer">Explore roadmaps ↗</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ================= CERTIFICATIONS PAGE ================= -->
+<main id="certificationsPage" data-page-content="certifications" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Certifications</h2>
+                <p>Compare official learning and certification pathways. Check each provider for current exam costs, prerequisites, and availability.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">Cloud · AWS</span>
+                <h3>AWS Cloud Practitioner</h3>
+                <p>Entry-level coverage of AWS cloud concepts, core services, security, and billing fundamentals.</p>
+                <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener noreferrer">View certification details ↗</a>
+                <a href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Explore AWS Skill Builder ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Cloud · Microsoft</span>
+                <h3>Azure Fundamentals (AZ-900)</h3>
+                <p>Learn cloud concepts, Azure services, security, governance, and pricing fundamentals.</p>
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/" target="_blank" rel="noopener noreferrer">View certification details ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Cloud · Google</span>
+                <h3>Google Cloud learning paths</h3>
+                <p>Follow role-based training and certification preparation paths across Google Cloud topics.</p>
+                <a href="https://cloud.google.com/learn/certification" target="_blank" rel="noopener noreferrer">Explore certifications ↗</a>
+                <a href="https://www.cloudskillsboost.google/" target="_blank" rel="noopener noreferrer">Open Skills Boost ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Data · IBM</span>
+                <h3>IBM Data Science Professional Certificate</h3>
+                <p>Review a guided learning pathway covering data science foundations and applied practice.</p>
+                <a href="https://www.coursera.org/professional-certificates/ibm-data-science" target="_blank" rel="noopener noreferrer">View course details ↗</a>
+            </article>
+        </div>
+    </section>
+</main>
+
+<!-- ================= CAREERS PAGE ================= -->
+<main id="careersPage" data-page-content="careers" hidden>
+    <section class="section-card">
+        <div class="section-title">
+            <div>
+                <h2>Careers</h2>
+                <p>Explore opportunities and prepare with practical roadmaps, projects, and interview practice.</p>
+            </div>
+        </div>
+        <div class="resource-grid">
+            <article class="resource-card">
+                <span class="resource-category">Jobs</span>
+                <h3>Technology job opportunities</h3>
+                <p>Search current roles and review employer requirements, location, and application details before applying.</p>
+                <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">Search jobs ↗</a>
+                <a href="https://wellfound.com/jobs" target="_blank" rel="noopener noreferrer">Explore startup roles ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Internships</span>
+                <h3>Internship search</h3>
+                <p>Look for internships matching your skills and check application windows directly with each employer.</p>
+                <a href="https://internshala.com/internships/" target="_blank" rel="noopener noreferrer">Browse internships ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Career roadmap</span>
+                <h3>Data Science &amp; Cloud paths</h3>
+                <p>Map core foundations, hands-on projects, and specialization areas to your preferred entry-level role.</p>
+                <a href="https://roadmap.sh/ai-data-scientist" target="_blank" rel="noopener noreferrer">Explore Data Science roadmap ↗</a>
+                <a href="https://roadmap.sh/devops" target="_blank" rel="noopener noreferrer">Explore Cloud / DevOps roadmap ↗</a>
+            </article>
+            <article class="resource-card">
+                <span class="resource-category">Preparation</span>
+                <h3>Interview preparation</h3>
+                <p>Strengthen programming fundamentals, explain project decisions, and practice common technical questions.</p>
+                <a href="https://www.freecodecamp.org/learn/" target="_blank" rel="noopener noreferrer">Practice technical skills ↗</a>
+                <a href="https://github.com/yangshun/tech-interview-handbook" target="_blank" rel="noopener noreferrer">Read interview handbook ↗</a>
+            </article>
+        </div>
+    </section>
+</main>
 
 <!-- ================= PROFILE MODAL ================= -->
 
@@ -717,6 +1075,34 @@
 </div>
 
 
+<!-- ================= CLOUD CONTENT FORM ================= -->
+<div id="cloudItemModal" class="modal" hidden>
+    <div class="modal-box">
+        <div class="modal-header">
+            <div><h2 id="cloudItemModalTitle">Add Cloud Computing item</h2><p id="cloudItemModalDescription"></p></div>
+            <button type="button" class="close-btn" aria-label="Close" onclick="closeCloudItemModal()">×</button>
+        </div>
+        <form id="cloudItemForm" onsubmit="saveCloudItem(event)">
+            <div class="modal-body">
+                <input id="cloudItemType" type="hidden">
+                <input id="cloudItemEditId" type="hidden">
+                <label for="cloudItemTitle">Title</label>
+                <input id="cloudItemTitle" class="input" type="text" required maxlength="160">
+                <label for="cloudItemDescription">Description</label>
+                <textarea id="cloudItemDescription" class="input" rows="3" maxlength="1000"></textarea>
+                <label for="cloudItemDetails">Details</label>
+                <textarea id="cloudItemDetails" class="input" rows="5" maxlength="5000"></textarea>
+                <label for="cloudItemUrl">Link (optional)</label>
+                <input id="cloudItemUrl" class="input" type="url" maxlength="2000" placeholder="https://">
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" type="button" onclick="closeCloudItemModal()">Cancel</button>
+                <button class="primary-btn" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- ================= TOAST ================= -->
 
 <div id="toast"
@@ -728,6 +1114,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="data.js"></script>
 <script src="script.js"></script>
+<script src="cloud-labs.js"></script>
 
 </body>
 </html>
